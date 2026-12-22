@@ -10,10 +10,6 @@ export default function AddProductModal({ isOpen, onClose, onAddProduct }) {
   const [price, setPrice] = useState('');
   const [stock, setStock] = useState('');
 
-  if (!isOpen) {
-    return null;
-  }
-
   function handleSubmit() {
     onAddProduct({
       id: `prod-${Date.now()}`,
@@ -27,7 +23,12 @@ export default function AddProductModal({ isOpen, onClose, onAddProduct }) {
   }
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div
+      className={isOpen ? 'modal-backdrop' : 'modal-backdrop hidden'}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
       <div className="modal-card">
         <div className="modal-header">
           <h2 id="modal-title">Add New Product</h2>

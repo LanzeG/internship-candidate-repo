@@ -49,6 +49,10 @@ body {
   padding: 36px 24px 64px;
 }
 
+.hidden {
+  display: none !important;
+}
+
 /* Header */
 .app-header {
   display: flex;

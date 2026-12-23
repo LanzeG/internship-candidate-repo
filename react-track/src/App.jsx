@@ -16,9 +16,14 @@ export default function App() {
 
   async function loadInventory(shouldFail = false) {
     setLoading(true);
-    const data = await fetchProducts({ shouldFail });
-    setProducts(data);
-    setLoading(false);
+    setError(null);
+    try {
+      const data = await fetchProducts({ shouldFail });
+      setProducts(data);
+      setLoading(false);
+    } catch (err) {
+      setError(err.message || 'Unable to load inventory.');
+    }
   }
 
   useEffect(() => {

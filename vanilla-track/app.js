@@ -59,6 +59,10 @@ function getFilteredProducts() {
 function renderStats() {
   const totalProducts = state.products.length;
   const totalValue = state.products.reduce((sum, item) => sum + item.price, 0);
+  const formattedValue = totalValue.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
   const lowStockCount = state.products.filter((item) => item.stock <= 5).length;
   const outOfStockCount = state.products.filter((item) => item.stock === 0).length;
 
@@ -69,7 +73,7 @@ function renderStats() {
     </div>
     <div class="stat-card">
       <div class="stat-label">Total Inventory Value</div>
-      <div class="stat-value">$${totalValue}</div>
+      <div class="stat-value">$${formattedValue}</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Low Stock</div>
@@ -179,10 +183,15 @@ function render() {
 
 async function loadInventory(shouldFail = false) {
   state.loading = true;
+  state.error = null;
   render();
-  const data = await window.ShopLiteAPI.fetchProducts({ shouldFail });
-  state.products = data;
-  state.loading = false;
+  try {
+    const data = await window.ShopLiteAPI.fetchProducts({ shouldFail });
+    state.products = data;
+    state.loading = false;
+  } catch (err) {
+    state.error = err.message || 'Unable to load inventory.';
+  }
   render();
 }
 
@@ -245,13 +254,26 @@ contentAreaEl.addEventListener('click', (event) => {
 
 addProductForm.addEventListener('submit', () => {
   const formData = new FormData(addProductForm);
+  const name = String(formData.get('name') || '').trim();
+  const sku = String(formData.get('sku') || '').trim();
+  const price = formData.get('price');
+  const stock = formData.get('stock');
+  const errorBox = document.getElementById('form-error-box');
+
+  if (!name || !sku || price === '' || Number(price) <= 0 || stock === '' || !Number.isInteger(Number(stock)) || Number(stock) < 0) {
+    if (errorBox) {
+      errorBox.innerHTML = '<p class="form-error">Please enter a valid name, SKU, price (> 0), and whole-number stock (>= 0).</p>';
+    }
+    return;
+  }
+
   const newProduct = {
     id: `prod-${Date.now()}`,
-    name: formData.get('name'),
-    sku: formData.get('sku'),
+    name,
+    sku,
     category: formData.get('category'),
-    price: formData.get('price'),
-    stock: formData.get('stock'),
+    price,
+    stock,
   };
 
   state.products = [newProduct, ...state.products];

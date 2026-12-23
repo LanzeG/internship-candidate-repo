@@ -12,10 +12,15 @@ export default function AddProductModal({ isOpen, onClose, onAddProduct }) {
   const [error, setError] = useState('');
 
   function handleSubmit() {
+    if (!name.trim() || !sku.trim() || price === '' || Number(price) <= 0 || stock === '' || !Number.isInteger(Number(stock)) || Number(stock) < 0) {
+      setError('Please enter a valid name, SKU, price (> 0), and whole-number stock (>= 0).');
+      return;
+    }
+
     onAddProduct({
       id: `prod-${Date.now()}`,
-      name,
-      sku,
+      name: name.trim(),
+      sku: sku.trim(),
       category,
       price,
       stock,

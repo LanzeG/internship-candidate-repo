@@ -102,6 +102,7 @@ function renderContent() {
       <div class="status-panel error" role="alert">
         <h3>Something went wrong</h3>
         <p>${state.error}</p>
+        <button type="button" class="btn btn-primary" data-action="retry">Retry</button>
       </div>
     `;
     return;
@@ -142,6 +143,7 @@ function renderContent() {
                 data-action="decrease"
                 data-id="${product.id}"
                 aria-label="Decrease stock for ${product.name}"
+                ${product.stock <= 0 ? 'disabled' : ''}
               >-</button>
               <span class="stock-number">${product.stock}</span>
               <button
@@ -236,6 +238,8 @@ contentAreaEl.addEventListener('click', (event) => {
     handleUpdateStock(button.dataset.id, 1);
   } else if (action === 'delete') {
     handleDeleteProduct(Number(button.dataset.index));
+  } else if (action === 'retry') {
+    loadInventory(false);
   }
 });
 

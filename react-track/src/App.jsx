@@ -145,6 +145,13 @@ export default function App() {
         <div className="status-panel error" role="alert">
           <h3>Something went wrong</h3>
           <p>{error}</p>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => loadInventory(false)}
+          >
+            Retry
+          </button>
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="status-panel">

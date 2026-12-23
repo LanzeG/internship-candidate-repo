@@ -9,6 +9,7 @@ export default function AddProductModal({ isOpen, onClose, onAddProduct }) {
   const [category, setCategory] = useState(PRODUCT_CATEGORIES[0]);
   const [price, setPrice] = useState('');
   const [stock, setStock] = useState('');
+  const [error, setError] = useState('');
 
   function handleSubmit() {
     onAddProduct({
@@ -99,6 +100,8 @@ export default function AddProductModal({ isOpen, onClose, onAddProduct }) {
               />
             </div>
           </div>
+
+          {error && <p className="form-error">{error}</p>}
 
           <div className="modal-actions">
             <button type="button" className="btn" onClick={onClose}>

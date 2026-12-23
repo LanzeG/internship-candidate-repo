@@ -33,6 +33,7 @@ export default function ProductCard({ product, index, onUpdateStock, onDelete })
             type="button"
             className="btn btn-icon"
             aria-label={`Decrease stock for ${product.name}`}
+            disabled={product.stock <= 0}
             onClick={() => onUpdateStock(product.id, -1)}
           >
             -
